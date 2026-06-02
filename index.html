@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript</title>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        background-color: #f5f5f5;
+        padding: 20px;
+    }
+
+    h1{
+        text-align: center;
+        color: #4a90e2;
+        font-size: 50px;
+        margin-bottom: 40px;
+    }
+
+    .seccion{
+        margin-bottom: 60px;
+    }
+
+    label{
+        font-size: 20px;
+    }
+
+    select{
+        padding: 5px;
+        font-size: 16px;
+    }
+
+    button{
+        display: block;
+        margin-top: 15px;
+        padding: 8px 20px;
+        border-radius: 15px;
+        border: 1px solid #999;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    #colorDiv{
+        width: 180px;
+        height: 180px;
+        margin-top: 15px;
+    }
+
+    #imagenDiv{
+        margin-top: 15px;
+    }
+
+    #imagenDiv img{
+        width: 250px;
+        height: auto;
+    }
+</style>
+</head>
+<body>
+
+<h1>JavaScript</h1>
+
+<div class="seccion">
+
+    <label>Seleccione:</label>
+
+    <select id="color">
+        <option value="yellow">Amarillo</option>
+        <option value="blue">Azul</option>
+        <option value="red">Rojo</option>
+    </select>
+
+    <button onclick="mostrarColor()">Mostrar</button>
+
+    <div id="colorDiv"></div>
+
+</div>
+
+<div class="seccion">
+
+    <label>Seleccione:</label>
+
+    <select id="imagen">
+        <option value="carro.png">Carro</option>
+        <option value="moto.jpg">Moto</option>
+        <option value="bicicleta.jpeg">Bicicleta</option>
+    </select>
+
+    <button onclick="mostrarImagen()">Mostrar</button>
+
+    <div id="imagenDiv"></div>
+
+</div>
+
+<script>
+
+function mostrarColor(){
+    let color = document.getElementById("color").value;
+    document.getElementById("colorDiv").style.backgroundColor = color;
+}
+
+function mostrarImagen(){
+    let imagen = document.getElementById("imagen").value;
+
+    document.getElementById("imagenDiv").innerHTML =
+    `<img src="${imagen}" alt="Imagen">`;
+}
+
+</script>
+
+</body>
+</html>
